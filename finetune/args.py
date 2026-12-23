@@ -57,10 +57,7 @@ class ModelPaths(Serializable):
 
     def __post_init__(self) -> None:
         if self.hf_repo_id is not None and self.config_path is None:
-            print(
-                "Warning: `hf_repo_id` is set but `config_path` is None. "
-                "This will load default models."
-            )
+            print("Warning: `hf_repo_id` is set but `config_path` is None. This will load default models.")
 
 
 @dataclass
@@ -80,6 +77,7 @@ class TrainArgs(Serializable):
 
     duration_sec: float = 10
     batch_size: int = 1
+    gradient_accumulation_steps: int = 1
     max_norm: float = 1.0  # Gradient clipping.
     max_steps: int = 100  # Number of training steps.
     log_freq: int = 1  # Number of steps between each logging.

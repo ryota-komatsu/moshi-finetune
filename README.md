@@ -34,6 +34,12 @@ Once you've installed `uv`, no explicit package installation is required:
 just prefix every command with `uv run` (e.g. train using `uv run torchrun ...`).
 This will automatically install the necessary dependencies based on `pyproject.toml`.
 
+```sh
+conda create -y -n moshi --no-channel-priority -c pytorch -c conda-forge python=3.12 setuptools=81.0.0 uv ffmpeg cuda-toolkit
+conda activate moshi
+uv pip install -r pyproject.toml
+```
+
 #### Installing without `uv`
 
 If you prefer working with `pip`, and handling the install manually, you will need at least Python 3.10. 
@@ -158,7 +164,7 @@ max_steps: 2000
 #### 📌 Run training on a single GPU:
 
 ```sh
-torchrun --nproc-per-node 1 -m train example/moshi_7B.yaml
+python train.py --config example/moshi_7B.yaml
 ```
 
 Note that you should still use `torchrun` even if you're only using a single GPU.
