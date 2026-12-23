@@ -38,8 +38,8 @@ class Trainer(transformers.Trainer):
     def __init__(
         self,
         *args,
-        text_padding_weight,
-        first_codebook_weight_multiplier,
+        text_padding_weight: float = 0.5,
+        first_codebook_weight_multiplier: float = 100.0,
         lm_config,
         **kwargs,
     ):
