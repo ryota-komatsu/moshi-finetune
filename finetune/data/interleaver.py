@@ -277,8 +277,8 @@ class InterleavedTokenizer:
             ]
 
             text_tokens = self.interleaver.prepare_item(
-                alignments, this_num_audio_frames
-            )
+                alignments, this_num_audio_frames / self.mimi.frame_rate
+            )[..., :this_num_audio_frames]
             text_tokens = torch.nn.functional.pad(
                 text_tokens,
                 (0, self.num_audio_frames - text_tokens.shape[-1]),
