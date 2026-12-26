@@ -9,19 +9,15 @@ dependencies = [
   "transformers>=5.27.1",
   "simple-parsing",
   "pyyaml",
-  "safetensors",
   "tensorboard",
-  "torch==2.6",
+  "torch==2.8.0",
+  "torchaudio==2.8.0",
   # "git+https://git@github.com/kyutai-labs/moshi.git#egg=moshi&subdirectory=moshi",
   # We could also use [tool.uv.sources] to point to the git repo, but this maintains
   # compatibility with `pip install -e .`
   "moshi @ git+https://github.com/ryota-komatsu/moshi.git#subdirectory=moshi",
   "sphn>=0.2.0",
   "auditok==0.2",
-  "whisper_timestamped",
-  "huggingface_hub",
-  "torchaudio",
-  "submitit",
   "llvmlite>=0.44",
   "numba>=0.61",
 ]
